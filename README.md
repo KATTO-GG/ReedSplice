@@ -51,3 +51,7 @@ One cloud run on an AMD EPYC 7763 with headless Chromium took 2.80 s to analyze 
 Dependencies are acquired separately. [Vosk API](https://github.com/alphacep/vosk-api) and [vosk-model-small-en-us-0.15](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip) are Apache 2.0 per the [model catalog](https://alphacephei.com/vosk/models). Setup compares SHA-256 against the archive observed during development. [FFmpeg](https://ffmpeg.org/legal.html) licensing depends on the build, generally GPL with libx264. [Python](https://docs.python.org/3/license.html) uses the PSF license. [Playwright](https://github.com/microsoft/playwright-python) is Apache 2.0 and only used in testing. No desktop binaries or recordings included.
 
 Workflow research used the public [Pleofon manual](https://pleofon.ai/manual) and [terms](https://pleofon.ai/terms). Independent implementation. No affiliation or use of proprietary code, models or services.
+
+## Site owner only
+
+PublishDomain.cmd runs Wrangler with Node.js LTS and requires a Cloudflare account controlling the configured domain. The optional Worker serves the public GitHub Pages assets under a second origin. It accepts GET and HEAD for a fixed list of static files. Visitors do not need to install or run this script. Forks should update the origin, domain and Worker name first.

@@ -1,0 +1,7 @@
+{
+  "name": "reedsplice-web",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": false,
+  "routes": [{"pattern":"reedsplice.spenc.vip","custom_domain":true}]
+}
