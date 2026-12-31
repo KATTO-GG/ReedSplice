@@ -6,7 +6,7 @@ Play edit skips cuts during playback. The built-in player controls also allow or
 
 The docs directory is a standalone static deployment for HTTPS or localhost. It includes Apache-licensed vosk-browser 0.0.8 and the independently licensed English model repacked as tar.gz. See [browser notices](docs/NOTICE.txt). Desktop dependencies remain separate. For local testing run `python -m http.server 8000 --directory docs` and visit http://localhost:8000/. Bump the service worker cache version after app changes.
 
-A local, single-recording editor for spoken audio and video. Review suggested cuts in a browser, restore any suggestion, cut individual words or enter a time range. No account, usage counter, hosted inference, or GPU required. Original code under MIT.
+A local, single-recording editor for spoken audio and video. Review suggested cuts in a browser, restore any suggestion, cut individual words or enter a time range. No account, usage counter, hosted inference, or GPU required. Original ReedSplice code is source-available under MIT + NO CLAUDE (MITNC-1.0). Third-party components retain their own licenses; previously distributed MIT copies retain their granted rights.
 
 ## Windows quick start
 

@@ -1,4 +1,4 @@
-ReedSplice browser edition. See https://github.com/KATTO-GG/ReedSplice for MIT source.
+ReedSplice browser edition. See https://github.com/KATTO-GG/ReedSplice for original ReedSplice source under MITNC-1.0. Third-party licenses below are unchanged.
 vosk-browser 0.0.8 by Ciaran O'Reilly, https://github.com/ccoreilly/vosk-browser
 Vosk small English model 0.15 by Alpha Cephei, repacked from ZIP to tar.gz.
 https://alphacephei.com/vosk/models
