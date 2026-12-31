@@ -1,5 +1,11 @@
 # ReedSplice
 
+**[Open the browser editor](https://katto-gg.github.io/ReedSplice/)** in current desktop Chrome or Edge. Choose a browser-decodable recording and select Analyze. First use downloads a 40 MB English model if speech is checked. Allow time for loading and additional space for the unpacked model. The service worker caches the app and model locally. The speech engine also uses IndexedDB. After the cached message and successful analysis you can reload offline. Each origin has separate storage. Clearing site data, private browsing or browser eviction can remove it. Your recording and transcript stay in memory.
+
+Play edit skips cuts during playback. The built-in player controls also allow original playback. Save WAV produces 16 kHz PCM. Save WebM is experimental real-time capture in supported browsers. Keep the tab visible, do not seek or pause, and expect timing differences around joins. Stopping early saves a partial recording. EDL export uses 25 fps. Use desktop FFmpeg below for precise renders, unsupported codecs or large files. The web app decodes the entire source in memory.
+
+The docs directory is a standalone static deployment for HTTPS or localhost. It includes Apache-licensed vosk-browser 0.0.8 and the independently licensed English model repacked as tar.gz. See [browser notices](docs/NOTICE.txt). Desktop dependencies remain separate. For local testing run `python -m http.server 8000 --directory docs` and visit http://localhost:8000/. Bump the service worker cache version after app changes.
+
 A local, single-recording editor for spoken audio and video. Review suggested cuts in a browser, restore any suggestion, cut individual words or enter a time range. No account, usage counter, hosted inference, or GPU required. Original code under MIT.
 
 ## Windows quick start
@@ -42,6 +48,6 @@ One cloud run on an AMD EPYC 7763 with headless Chromium took 2.80 s to analyze 
 
 ## Third-party notices
 
-Dependencies are acquired separately. [Vosk API](https://github.com/alphacep/vosk-api) and [vosk-model-small-en-us-0.15](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip) are Apache 2.0 per the [model catalog](https://alphacephei.com/vosk/models). Setup compares SHA-256 against the archive observed during development. [FFmpeg](https://ffmpeg.org/legal.html) licensing depends on the build, generally GPL with libx264. [Python](https://docs.python.org/3/license.html) uses the PSF license. [Playwright](https://github.com/microsoft/playwright-python) is Apache 2.0 and only used in testing. No binaries, model data or recordings included.
+Dependencies are acquired separately. [Vosk API](https://github.com/alphacep/vosk-api) and [vosk-model-small-en-us-0.15](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip) are Apache 2.0 per the [model catalog](https://alphacephei.com/vosk/models). Setup compares SHA-256 against the archive observed during development. [FFmpeg](https://ffmpeg.org/legal.html) licensing depends on the build, generally GPL with libx264. [Python](https://docs.python.org/3/license.html) uses the PSF license. [Playwright](https://github.com/microsoft/playwright-python) is Apache 2.0 and only used in testing. No desktop binaries or recordings included.
 
 Workflow research used the public [Pleofon manual](https://pleofon.ai/manual) and [terms](https://pleofon.ai/terms). Independent implementation. No affiliation or use of proprietary code, models or services.

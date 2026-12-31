@@ -1,0 +1,195 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/>
+<title>ReedSplice • Speech editor</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: auto;
+    max-width: 1150px;
+    padding: 4vw;
+    background: #101b1e;
+    color: #eff5ea;
+    font: 16px/1.5 system-ui;
+  }
+  header,
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  header {
+    justify-content: space-between;
+    color: #99e5bd;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 42px);
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  button,
+  input {
+    font: inherit;
+    border: 1px solid #496267;
+    background: #203336;
+    color: inherit;
+    border-radius: 8px;
+    padding: 8px 13px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: #a4efc0;
+  }
+  button:disabled {
+    opacity: 0.45;
+  }
+  input {
+    width: 105px;
+  }
+  .primary {
+    background: #a4efc0;
+    color: #13262a;
+    font-weight: bold;
+  }
+  section {
+    background: #19292d;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+  }
+  #track {
+    height: 55px;
+    background: repeating-linear-gradient(
+      90deg,
+      #79cda5 0 3px,
+      #539a80 3px 5px
+    );
+    position: relative;
+    margin: 20px 0;
+  }
+  i {
+    position: absolute;
+    height: 100%;
+    background: #ec927b;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 15px;
+  }
+  #words button {
+    background: transparent;
+    border-color: transparent;
+    padding: 4px 6px;
+  }
+  #words button:hover {
+    border-color: white;
+  }
+  small {
+    display: block;
+    color: #aac1c0;
+    font: 12px monospace;
+  }
+  .cut {
+    color: #ffa28b;
+    text-decoration: line-through;
+  }
+  #list button {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    text-align: left;
+  }
+  #list,
+  #words {
+    max-height: 420px;
+    overflow: auto;
+  }
+  video {
+    width: 100%;
+    max-height: 350px;
+  }
+  output {
+    color: #a4efc0;
+  }
+  @media (max-width: 740px) {
+    main {
+      display: block;
+    }
+  }
+</style>
+<header><b>▥　ReedSplice</b><small>BROWSER EDITION　/　LOCAL</small></header>
+<h1 id="title">Find the take worth keeping.</h1>
+<section>
+  <p>Choose a recording. Your media stays in this browser.</p>
+  <nav>
+    <input
+      style="width: min(100%, 320px)"
+      id="file"
+      type="file"
+      accept="audio/*,video/*"
+    />
+    <label
+      ><input style="width: auto" id="speech" type="checkbox" checked />English
+      speech</label
+    >
+    <label
+      ><input style="width: auto" id="digest" type="checkbox" />Digest</label
+    >
+    <button class="primary" id="analyze">Analyze</button>
+  </nav>
+  <p id="cache">English model · 40 MB on first use</p>
+  <small
+    >Edits reset on reload. Use short recordings on low-memory devices.</small
+  >
+</section>
+<output id="status" role="status"></output>
+<div id="workspace" hidden>
+  <nav>
+    <button id="undo">↶ Undo</button><button id="redo">Redo ↷</button
+    ><button id="restore">Restore all</button
+    ><button id="preview">▶ Play edit</button
+    ><button id="edl">EDL · 25 fps</button
+    ><button class="primary" id="export">Save WAV</button
+    ><button id="webm" hidden>Save WebM</button>
+  </nav>
+
+  <video controls hidden id="player"></video>
+  <section>
+    <b id="summary"></b>　<span style="color: #ffa28b">■ Cut</span>
+    <div id="track"></div>
+    <nav>
+      From <input id="start" type="number" step=".01" value="0" /> to
+      <input id="end" type="number" step=".01" value="1" /> seconds
+      <button id="add">Cut range</button>
+    </nav>
+  </section>
+  <main>
+    <section>
+      <h2>Transcript</h2>
+      <p>Click a word to cut it. Times refer to the source.</p>
+      <div id="words"></div>
+    </section>
+    <section>
+      <h2>Review cuts</h2>
+      <p>Click to restore or reapply each range.</p>
+      <div id="list"></div>
+    </section>
+  </main>
+</div>
+<p>
+  <a style="color: #99e5bd" href="https://github.com/KATTO-GG/ReedSplice"
+    >Source & desktop app</a
+  >
+  · <a style="color: #99e5bd" href="NOTICE.txt">Licenses</a>
+</p>
+<script src="vosk.js"></script>
+<script type="module" src="editor.js"></script>
